@@ -1,67 +1,50 @@
-Lihtne juhend stress-testimiseks Locust tööriistaga
+# Lihtne juhend stress-testimiseks Locust tööriistaga
 
-See juhend näitab samm-sammult, kuidas kontrollida veebirakenduse jõudlust, lastes suurel hulgal kasutajatel rakendust samaaegselt koormata.
+See juhend aitab sul testida veebirakenduse jõudlust, simuleerides paljude kasutajate samaaegset tegevust.
 
-1. Paigaldamine
+## 1. Paigaldamine
 
-Kõigepealt tuleb paigaldada locust teek.
-Veendu, et oled oma projekti kaustas ja virtuaalne keskkond on sisse lülitatud.
+Esmalt pead paigaldama `locust` teegi. Veendu, et oled oma projekti kaustas ja virtuaalkeskkond on aktiveeritud.
 
 Käivita terminalis käsk:
-
+```bash
 pip install locust
+```
 
-2. Testi käivitamine
+## 2. Testi käivitamine
 
-Käivita Flaski rakendus.
-Terminalis:
+1.  **Veendu, et sinu Flaski rakendus töötab.**
+    Käivita see terminalis:
+    ```bash
+    python3 app.py
+    ```
+    (Rakendus töötab pordil 5001, nagu `app.py` failis määratud.)
 
-python3 app.py
+2.  **Käivita Locust.**
+    Ava **uus terminaliaken** samas kaustas ja käivita järgmine käsk:
+    ```bash
+    locust -f locustfile.py --host http://localhost:5001
+    ```
+    - `-f locustfile.py` määrab test-skripti faili.
+    - `--host http://localhost:5001` määrab testitava rakenduse aadressi.
 
+## 3. Testi seadistamine veebiliideses
 
-Rakendus käivitub pordil 5001 (nagu app.py failis määratud).
+1.  **Ava veebibrauser** ja mine aadressile:
+    `http://localhost:8089`
 
-Käivita Locust eraldi terminalis.
-Ava uus terminaliaknas sama projekti kaust ja käivita:
+2.  Näed Locust'i seadistusakent. Sisesta sinna:
+    - **Number of users**: Mitu kasutajat soovid kokku simuleerida (nt `100`).
+    - **Spawn rate**: Mitu uut kasutajat sekundis lisandub, kuni koguarv on saavutatud (nt `10`).
 
-locust -f locustfile.py --host http://localhost:5001
+3.  **Vajuta "Start swarming"** nupule.
 
+## 4. Tulemuste jälgimine
 
--f locustfile.py – faili nimi, kus sinu Locust’i testistsenaarium asub.
+Nüüd näed reaalajas, kuidas su rakendus koormusele vastu peab.
 
---host http://localhost:5001 – testitava rakenduse aadress.
+- **Statistics** vaates näed iga lehe (`/fast`, `/medium`, `/slow`) kohta statistikat: päringute arv sekundis (RPS), keskmine vastamisaeg, ebaõnnestumiste arv jne.
+- **Charts** vaates näed samu andmeid graafikutena.
+- **Failures** vaates näed vigade logi, kui mõni päring ebaõnnestub.
 
-3. Testi seadistamine veebiliideses
-
-Ava brauseris aadress:
-http://localhost:8089
-
-Avaneb Locust’i seadistusekraan. Täida väljad:
-
-Number of users – kui palju virtuaalseid kasutajaid kokku simuleeritakse (nt 100).
-
-Spawn rate – kui kiiresti uusi kasutajaid lisatakse (nt 10 kasutajat sekundis).
-
-Kui väljad on täidetud, vajuta nuppu „Start swarming”, et koormustest alustada.
-
-4. Tulemuste jälgimine
-
-Pärast testi käivitamist näed, kuidas rakendus koormuse all käitub.
-
-Statistics – näitab iga endpointi (nt /fast, /medium, /slow) kohta:
-
-päringute arvu sekundis (RPS),
-
-keskmist vastamisaega,
-
-vigade arvu ja protsenti.
-
-Charts – graafikud koormuse, vastamisaegade ja vigade muutumise kohta ajas.
-
-Failures – detailne loend ebaõnnestunud päringutest ja vastavatest veateadetest.
-
-Testi lõpetamiseks:
-
-vajuta Locust’i veebiliideses „Stop”, või
-
-katkesta Locust’i protsess terminalis klahvikombinatsiooniga Ctrl + C.
+Testi peatamiseks vajuta veebiliideses "Stop" nuppu või terminalis `Ctrl + C`.
