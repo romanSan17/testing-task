@@ -1,57 +1,67 @@
-Lihtne juhend Locust'iga stressitestimiseks
+Lihtne juhend stress-testimiseks Locust tööriistaga
 
-See juhend näitab, kuidas kontrollida veebirakenduse jõudlust, kui seda kasutab korraga palju kasutajaid.
+See juhend näitab samm-sammult, kuidas kontrollida veebirakenduse jõudlust, lastes suurel hulgal kasutajatel rakendust samaaegselt koormata.
 
-1. Locust'i paigaldamine
+1. Paigaldamine
 
-Kõigepealt tuleb paigaldada locust teek. Veendu, et oled projekti kaustas ja virtuaalkeskkond on aktiveeritud.
+Kõigepealt tuleb paigaldada locust teek.
+Veendu, et oled oma projekti kaustas ja virtuaalne keskkond on sisse lülitatud.
 
-Terminalis käivita:
+Käivita terminalis käsk:
 
 pip install locust
 
-2. Rakenduse ja Locust'i käivitamine
+2. Testi käivitamine
 
-Käivita oma Flaski rakendus.
+Käivita Flaski rakendus.
+Terminalis:
 
 python3 app.py
 
 
-Rakendus töötab pordil 5001 (nagu app.py failis kirjas).
+Rakendus käivitub pordil 5001 (nagu app.py failis määratud).
 
-Käivita Locust eraldi terminaliaknas.
-
-Ava uus terminal samas kaustas ja käivita:
+Käivita Locust eraldi terminalis.
+Ava uus terminaliaknas sama projekti kaust ja käivita:
 
 locust -f locustfile.py --host http://localhost:5001
 
 
--f locustfile.py – millist testiskripti kasutatakse.
+-f locustfile.py – faili nimi, kus sinu Locust’i testistsenaarium asub.
 
---host http://localhost:5001 – millist rakendust koormatakse.
+--host http://localhost:5001 – testitava rakenduse aadress.
 
 3. Testi seadistamine veebiliideses
 
 Ava brauseris aadress:
 http://localhost:8089
 
-Avaneb Locust'i seadistusvaade, kuhu sisestad:
+Avaneb Locust’i seadistusekraan. Täida väljad:
 
-Number of users – kui palju virtuaalseid kasutajaid kokku (nt 100).
+Number of users – kui palju virtuaalseid kasutajaid kokku simuleeritakse (nt 100).
 
-Spawn rate – mitu kasutajat sekundis lisandub (nt 10).
+Spawn rate – kui kiiresti uusi kasutajaid lisatakse (nt 10 kasutajat sekundis).
 
-Alustamiseks vajuta "Start swarming".
+Kui väljad on täidetud, vajuta nuppu „Start swarming”, et koormustest alustada.
 
-4. Tulemuste jälgimine ja testi lõpetamine
+4. Tulemuste jälgimine
 
-Locust hakkab rakendust koormama ja näed, kuidas see koormusele reageerib.
+Pärast testi käivitamist näed, kuidas rakendus koormuse all käitub.
 
-Statistics – iga endpointi (/fast, /medium, /slow) kohta RPS, keskmine vastamisaeg, vigade arv jne.
+Statistics – näitab iga endpointi (nt /fast, /medium, /slow) kohta:
 
-Charts – samad andmed graafikuna.
+päringute arvu sekundis (RPS),
 
-Failures – nimekiri ebaõnnestunud päringutest.
+keskmist vastamisaega,
 
-Testi lõpetamiseks vajuta veebiliideses "Stop" või katkesta Locust terminalis klahvikombinatsiooniga Ctrl + C.
+vigade arvu ja protsenti.
 
+Charts – graafikud koormuse, vastamisaegade ja vigade muutumise kohta ajas.
+
+Failures – detailne loend ebaõnnestunud päringutest ja vastavatest veateadetest.
+
+Testi lõpetamiseks:
+
+vajuta Locust’i veebiliideses „Stop”, või
+
+katkesta Locust’i protsess terminalis klahvikombinatsiooniga Ctrl + C.
